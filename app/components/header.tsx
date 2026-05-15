@@ -98,10 +98,9 @@ export default function Header() {
         <Link href="/traffic-signs/auxiliary" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🔴 الإشارات المساعدة</Link>
 
         <div className="mobile-nav-divider" />
-        <div className="mobile-nav-section">أسئلة التؤوريا</div>
-        <Link href="/theory-questions/private" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🚗 خصوصي</Link>
-        <Link href="/theory-questions/public" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🚌 عمومي</Link>
-        <Link href="/theory-questions/truck" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🚚 شحن</Link>
+        <Link href="/theory-questions" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
+          <HelpCircle size={18} /> أسئلة التؤوريا
+        </Link>
 
         <div className="mobile-nav-divider" />
         <Link href="/about" className="mobile-nav-link" style={{color:"var(--red)"}} onClick={() => setMobileOpen(false)}>
