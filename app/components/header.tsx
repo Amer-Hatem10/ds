@@ -9,6 +9,7 @@ import {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [signsOpen, setSignsOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -89,13 +90,23 @@ export default function Header() {
         </Link>
 
         <div className="mobile-nav-divider" />
-        <div className="mobile-nav-section">إشارات المرور</div>
-        <Link href="/traffic-signs" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🗂️ عرض جميع الإشارات</Link>
-        <Link href="/traffic-signs/warning" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>⚠️ إشارات التحذير</Link>
-        <Link href="/traffic-signs/guidance" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🔵 شاخصات الإرشاد</Link>
-        <Link href="/traffic-signs/road-markings" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🟢 رسومات على الطريق</Link>
-        <Link href="/traffic-signs/traffic-lights" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🚦 الآلات الضوئية</Link>
-        <Link href="/traffic-signs/auxiliary" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>🔴 الإشارات المساعدة</Link>
+        <button
+          className="mobile-nav-link mobile-nav-toggle"
+          onClick={() => setSignsOpen(!signsOpen)}
+          style={{ width: "100%", background: "none", border: "none", cursor: "pointer", textAlign: "right" }}
+        >
+          <AlertTriangle size={18} /> إشارات المرور <ChevronDown size={14} style={{ marginRight: "auto", transform: signsOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
+        </button>
+        {signsOpen && (
+          <>
+            <Link href="/traffic-signs" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>🗂️ عرض جميع الإشارات</Link>
+            <Link href="/traffic-signs/warning" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>⚠️ إشارات التحذير</Link>
+            <Link href="/traffic-signs/guidance" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>🔵 شاخصات الإرشاد</Link>
+            <Link href="/traffic-signs/road-markings" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>🟢 رسومات على الطريق</Link>
+            <Link href="/traffic-signs/traffic-lights" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>🚦 الآلات الضوئية</Link>
+            <Link href="/traffic-signs/auxiliary" className="mobile-nav-link mobile-nav-sub" onClick={() => setMobileOpen(false)}>🔴 الإشارات المساعدة</Link>
+          </>
+        )}
 
         <div className="mobile-nav-divider" />
         <Link href="/theory-questions" className="mobile-nav-link" onClick={() => setMobileOpen(false)}>
